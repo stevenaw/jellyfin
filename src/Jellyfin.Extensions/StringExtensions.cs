@@ -60,13 +60,12 @@ namespace Jellyfin.Extensions
         public static int Count(this ReadOnlySpan<char> value, char needle)
         {
             var count = 0;
-            var length = value.Length;
-            for (var i = 0; i < length; i++)
+            int idx = value.IndexOf(needle);
+            while (idx != -1)
             {
-                if (value[i] == needle)
-                {
-                    count++;
-                }
+                count++;
+                value = value.Slice(idx + 1);
+                idx = value.IndexOf(needle);
             }
 
             return count;
